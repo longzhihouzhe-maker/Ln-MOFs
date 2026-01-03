@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>稀土MOF：生物医学检测的创新革命</title>
+    <style>
+        :root {
+            --primary: #2d7dd2;
+            --primary-light: #e8f4f8;
+            --primary-gradient: linear-gradient(135deg, #e8f4f8 0%, #f0f8fb 100%);
+            --secondary: #4a5568;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.05);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f8ff;
+            color: var(--secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            background-color: var(--white);
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            background-color: rgba(255,255,255,0.95);
+            backdrop-filter: blur(5px);
+        }
+        
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 26px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: var(--primary);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* 头部横幅 */
+        .header-banner {
+            padding: 80px 0;
+            text-align: center;
+            background: var(--primary-gradient);
+            border-radius: var(--radius);
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%232d7dd2" fill-opacity="0.05" d="M0,192L48,176C96,160,192,128,288,128C384,128,480,160,576,176C672,192,768,192,864,186.7C960,181,1056,171,1152,165.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-position: bottom;
+            background-repeat: no-repeat;
+            background-size: cover;
+            opacity: 0.8;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-banner h1 {
+            font-size: 40px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        
+        .header-banner p {
+            font-size: 18px;
+            color: var(--secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 通用区块样式 */
+        .section {
+            margin: 80px 0;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+        
+        /* 核心亮点 */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .highlight-card {
+            background-color: var(--white);
+            padding: 35px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .highlight-card::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: 0;
+        }
+        
+        .highlight-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .highlight-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 70px;
+            width: 70px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .highlight-card h3 {
+            font-size: 22px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .highlight-card p {
+            color: var(--secondary);
+            text-align: center;
+            flex-grow: 1;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* 技术原理 */
+        .tech-principle {
+            background-color: var(--white);
+            padding: 60px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tech-principle::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%232d7dd2" fill-opacity="0.1" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><path fill="%232d7dd2" fill-opacity="0.2" d="M12 6.5c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zM12 15c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>');
+            background-repeat: no-repeat;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .principle-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .principle-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .principle-text p {
+            margin-bottom: 20px;
+            color: var(--secondary);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .principle-text strong {
+            color: var(--text-dark);
+        }
+        
+        .principle-img {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .principle-img img {
+            max-width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .principle-img img:hover {
+            transform: scale(1.03);
+        }
+        
+        /* 应用场景 */
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .scenario-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .scenario-card::before {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .scenario-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .scenario-img {
+            height: 180px;
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scenario-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(45, 125, 210, 0.05) 0%, rgba(45, 125, 210, 0.15) 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .scenario-card:hover .scenario-img::after {
+            opacity: 1;
+        }
+        
+        .scenario-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .scenario-content h3 {
+            font-size: 20px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+        
+        .scenario-content p {
+            color: var(--secondary);
+            flex-grow: 1;
+        }
+        
+        /* 创新价值 */
+        .innovation-value {
+            background: var(--primary-gradient);
+            padding: 60px;
+            border-radius: var(--radius);
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .innovation-value::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="%232d7dd2" fill-opacity="0.05" d="M224 512c17.7 0 32-14.3 32-32V416h4c28.5 0 54.4-13.2 71.9-34.8l20.2-25.2c12.3-15.3 19.9-35 19.9-55.9V224c0-13.3-10.7-24-24-24s-24 10.7-24 24v21.3c0 1.8-.5 3.5-1.3 5.1l-20.2 25.2c-11.3 14.1-28.6 22.4-47.4 22.4h-4v-32c0-17.7-14.3-32-32-32s-32 14.3-32 32v32h-4c-18.8 0-36.1-8.3-47.4-22.4L85.3 250.4c-.8-1.6-1.3-3.3-1.3-5.1V224c0-13.3-10.7-24-24-24s-24 10.7-24 24v71.3c0 20.9 7.7 40.7 19.9 55.9l20.2 25.2C129.6 402.8 155.5 416 184 416h4v64c0 17.7 14.3 32 32 32zm-80-256a16 16 0 1 1 0-32 16 16 0 0 1 0 32zm160 0a16 16 0 1 1 0-32 16 16 0 0 1 0 32z"/></svg>');
+            background-repeat: no-repeat;
+            background-size: contain;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        .innovation-value::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%232d7dd2" fill-opacity="0.05" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>');
+            background-repeat: no-repeat;
+            opacity: 0.5;
+            z-index: 0;
+        }
+        
+        .value-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .value-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 25px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+        
+        .value-item:hover {
+            transform: translateX(5px);
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .value-icon {
+            font-size: 28px;
+            color: var(--primary);
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 50px;
+            width: 50px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .value-text h4 {
+            font-size: 20px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        
+        .value-text p {
+            color: var(--secondary);
+            line-height: 1.7;
+        }
+        
+        /* 未来展望 */
+        .future-outlook {
+            text-align: center;
+            margin-top: 40px;
+            position: relative;
+        }
+        
+        .future-outlook::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%232d7dd2" fill-opacity="0.1" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 16H6V5h12v14z"/><path fill="%232d7dd2" fill-opacity="0.2" d="M13 7h-2v5h2zm0 3h-2v2h2z"/></svg>');
+            background-repeat: no-repeat;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .outlook-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 60px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .outlook-content::before {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            right: -40px;
+            width: 150px;
+            height: 150px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: 0;
+        }
+        
+        .outlook-content p {
+            font-size: 18px;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateX(-100%);
+            transition: var(--transition);
+            z-index: -1;
+        }
+        
+        .btn:hover {
+            background-color: #1a68c1;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(45, 125, 210, 0.2);
+        }
+        
+        .btn:hover::after {
+            transform: translateX(0);
+        }
+        
+        .btn i {
+            margin-right: 10px;
+        }
+        
+        /* 页脚 */
+        .footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 80px 0 40px;
+            margin-top: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.02" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,213.3C672,224,768,224,864,213.3C960,203,1056,181,1152,181.3C1248,181,1344,203,1392,213.3L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-position: top;
+            background-repeat: no-repeat;
+            background-size: cover;
+            opacity: 0.5;
+            z-index: 0;
+        }
+        
+        .footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .footer-col p {
+            color: #a0aec0;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .footer-col a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        
+        .footer-col a:hover {
+            color: var(--white);
+            transform: translateX(3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid #4a5568;
+            color: #a0aec0;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* 回到顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(45, 125, 210, 0.3);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* 科技元素装饰 */
+        .tech-element {
+            position: absolute;
+            opacity: 0.1;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .element-rare-earth {
+            top: 20%;
+            left: 5%;
+            width: 100px;
+            height: 100px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="%232d7dd2"/><circle cx="8" cy="8" r="1" fill="%23ffffff"/><circle cx="16" cy="8" r="1" fill="%23ffffff"/><circle cx="8" cy="12" r="1" fill="%23ffffff"/><circle cx="16" cy="12" r="1" fill="%23ffffff"/><circle cx="8" cy="16" r="1" fill="%23ffffff"/><circle cx="16" cy="16" r="1" fill="%23ffffff"/></svg>');
+            background-repeat: no-repeat;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .element-mof {
+            bottom: 15%;
+            right: 8%;
+            width: 120px;
+            height: 120px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%232d7dd2" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><path fill="%23ffffff" d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>');
+            background-repeat: no-repeat;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .element-dna {
+            top: 40%;
+            right: 5%;
+            width: 80px;
+            height: 80px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%232d7dd2" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><path fill="%23ffffff" d="M12 8.5c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zM12 15c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>');
+            background-repeat: no-repeat;
+            animation: float 7s ease-in-out infinite;
+        }
+        
+        .element-sensor {
+            bottom: 30%;
+            left: 8%;
+            width: 90px;
+            height: 90px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%232d7dd2" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><path fill="%23ffffff" d="M12 7.25c-2.61 0-4.75 2.14-4.75 4.75s2.14 4.75 4.75 4.75 4.75-2.14 4.75-4.75S14.61 7.25 12 7.25zm0 8c-1.81 0-3.25-1.44-3.25-3.25S10.19 8.75 12 8.75 15.25 10.19 15.25 12 13.81 15.25 12 15.25z"/></svg>');
+            background-repeat: no-repeat;
+            animation: float 9s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+                z-index: 99;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-banner {
+                padding: 60px 0;
+            }
+            
+            .header-banner h1 {
+                font-size: 32px;
+            }
+            
+            .tech-principle, .innovation-value, .outlook-content {
+                padding: 40px;
+            }
+            
+            .tech-element {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .principle-content {
+                gap: 30px;
+            }
+            
+            .value-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .value-icon {
+                margin-left: auto;
+                margin-right: auto;
+                margin-bottom: 15px;
+            }
+            
+            .footer-col {
+                flex: 100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header-banner h1 {
+                font-size: 28px;
+            }
+            
+            .header-banner p {
+                font-size: 16px;
+            }
+            
+            .tech-principle, .innovation-value, .outlook-content {
+                padding: 30px 20px;
+            }
+            
+            .highlight-card, .scenario-card {
+                padding: 25px;
+            }
+        }
+    </style>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-atom"></i>
+                <span>稀土MOF创新成果</span>
+            </a>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-links">
+                <a href="#highlights">核心亮点</a>
+                <a href="#principle">技术原理</a>
+                <a href="#applications">应用场景</a>
+                <a href="#value">创新价值</a>
+                <a href="#outlook">未来展望</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 容器 -->
+    <div class="container">
+        <!-- 头部横幅 -->
+        <div class="header-banner">
+            <div class="header-content">
+                <h1>稀土金属有机框架（Ln-MOF）：生物医学检测的创新革命</h1>
+                <p>以我国稀土资源优势为核心，打造高灵敏、便携化、多模态的生物医学检测工具，赋能精准医疗与疾病早筛</p>
+            </div>
+        </div>
+
+        <!-- 核心亮点 -->
+        <section id="highlights" class="section">
+            <h2 class="section-title">核心亮点</h2>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-magnet"></i>
+                    </div>
+                    <h3>超高效核酸吸附</h3>
+                    <p>吸附效率达150%，1分钟即可实现核酸快速富集，解吸条件温和，提取效率是商业试剂盒的4倍</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>多模态信号调控</h3>
+                    <p>整合荧光、比色、光热等多种检测模式，实现自校正检测，解决单一信号准确性不足的痛点</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>结构可编程设计</h3>
+                    <p>通过配体工程与金属离子组合，定制化适配不同检测目标，实现"一种材料、多维应用"</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>超灵敏检测性能</h3>
+                    <p>检测限低至fM级别，可精准捕获低丰度生物标志物，满足早期疾病诊断需求</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技术原理 -->
+        <section id="principle" class="section">
+            <h2 class="section-title">技术原理</h2>
+            <div class="tech-principle">
+                <div class="principle-content">
+                    <div class="principle-text">
+                        <p>稀土金属有机框架（Ln-MOF）是由稀土离子（Eu³⁺、Tb³⁺、Er³⁺等）与有机配体通过配位作用形成的多孔功能材料，其核心优势源于稀土元素的独特物理化学特性：</p>
+                        <p>1. <strong>强配位作用</strong>：稀土离子作为硬路易斯酸，与核酸磷酸骨架形成稳定配位键，结合材料自驱动聚集特性，实现核酸高效吸附；</p>
+                        <p>2. <strong>特征光学性能</strong>：稀土离子的4f电子跃迁产生尖锐荧光峰，可构建高特异性荧光传感系统，实现信号放大与自校正；</p>
+                        <p>3. <strong>可控催化活性</strong>：部分Ln-MOF兼具类酶催化性能，可构建比色检测通道，与荧光模式互补，提升检测可靠性。</p>
+                        <p>通过配体工程调控材料孔径、电荷与功能位点，Ln-MOF可精准适配不同生物标志物的检测需求，实现从"捕获"到"信号输出"的全流程优化。</p>
+                    </div>
+                    <div class="principle-img">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI2U4ZjRmOCIvPjxwYXRoIGQ9Ik00MDAgMTAwQzMwOCAxMDAgMjMwIDE4OCAyMzAgMzAwczc4IDIwMCAxNzAgMjAwczIwMC03OCAyMDAtMjAwLTc4LTIwMC0xNzAtMjAwem0wIDM1MEMzNDcgNDUwIDI5OCA0MjYgMjgwIDM5MEMyNjAgMzU1IDI2MCAzMDUgMjgwIDMwNUMzMDggMzA1IDM0OCAzNTUgMzQ4IDM5MUwzMjAgNDEwQzMwMyA0MzAgMjc3IDQ1MCAyNTAgNDUwcS01MCAwLTkwLTQwLTkwLTkwczQwLTkwIDkwLTkwIDkwIDQwIDI3IDIwIDU4IDAgODAgLTUxek00MDAgMTkwQzM1OCAxOTAgMzMwIDI0OCAzMzAgMzAwczI4IDUyIDcwIDUyIDcwLTUyLTI4LTUyLTcwLTUyem0wIDE1MUMzNzcgMzQwIDM1OCAzMjEgMzUwIDMwMUwzODAgMzAxQzQwOCAzMDIgNDM3IDM1NiA0MzcgMzkxTDQxOCA0MTRDMzk3IDQzNiAzNzAgNDU2IDM0MCA0NTZzLTkwLTQwLTkwLTkwIDQwLTkwIDkwLTkwIDkwIDQwIDIyIDIxIDQ0IDAgNjYtNTFaIiBmaWxsPSIjMmQ3ZGQyIi8+PC9zdmc+" alt="Ln-MOF技术原理示意图">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 应用场景 -->
+        <section id="applications" class="section">
+            <h2 class="section-title">应用场景</h2>
+            <div class="scenarios-grid">
+                <div class="scenario-card">
+                    <div class="scenario-img">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <div class="scenario-content">
+                        <h3>核酸提取与检测</h3>
+                        <p>高效提取血液、组织中的游离核酸（cfDNA/cfRNA）、总RNA及不同长度DNA片段，适配qPCR、等温扩增等检测技术，为液体活检提供核心支撑。</p>
+                    </div>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-img">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <div class="scenario-content">
+                        <h3>表观遗传修饰分析</h3>
+                        <p>精准检测5fC、5hmC等低丰度表观遗传标志物，检测限低至0.02%，成功应用于甲状腺癌等肿瘤组织样本分析，为癌症早期诊断提供新依据。</p>
+                    </div>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-img">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <div class="scenario-content">
+                        <h3>ctDNA液体活检</h3>
+                        <p>结合等温指数扩增反应（EXPAR），实现结直肠癌等相关ctDNA的超灵敏检测，检测限低至10 fM，无需大型仪器，适配临床现场筛查。</p>
+                    </div>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-img">
+                        <i class="fas fa-sequencer"></i>
+                    </div>
+                    <div class="scenario-content">
+                        <h3>测序技术优化</h3>
+                        <p>实现焦磷酸（PPi）的自校正检测，检测限0.2 μM，解决DNA焦磷酸测序信号不准确的痛点，简化测序流程、降低成本。</p>
+                    </div>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-img">
+                        <i class="fas fa-genome"></i>
+                    </div>
+                    <div class="scenario-content">
+                        <h3>CRISPR功能调控</h3>
+                        <p>通过温和的核酸吸附与解吸，实现CRISPR/Cas9基因编辑工具的可逆功能调控，为基因治疗的精准化提供新手段。</p>
+                    </div>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-img">
+                        <i class="fas fa-bioscope"></i>
+                    </div>
+                    <div class="scenario-content">
+                        <h3>多模态现场检测</h3>
+                        <p>整合荧光、比色双重模式，可通过肉眼观察或简易仪器读数，适配基层医疗、疫情防控等现场检测需求。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 创新价值 -->
+        <section id="value" class="section">
+            <h2 class="section-title">创新价值</h2>
+            <div class="innovation-value">
+                <div class="value-list">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <div class="value-text">
+                            <h4>稀土资源高端化应用突破</h4>
+                            <p>将我国优势稀土资源从工业原材料升级为高附加值生物医学工具，彰显稀土战略资源的多元应用价值，提升我国在全球高端材料领域的竞争力。</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-medkit"></i>
+                        </div>
+                        <div class="value-text">
+                            <h4>生物医学检测技术革新</h4>
+                            <p>突破传统检测方法"高成本、低灵敏、流程繁"的局限，提供低成本、高效率、便携化的检测方案，推动精准医疗向基层普及。</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <div class="value-text">
+                            <h4>产业化应用前景广阔</h4>
+                            <p>技术可适配肿瘤早筛、传染病检测、基因编辑调控等多个领域，相关产品可形成从科研工具到临床试剂的完整产业链，具备显著经济与社会效益。</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="value-text">
+                            <h4>国际技术竞争优势</h4>
+                            <p>自主研发的Ln-MOF材料与检测技术，在检测灵敏度、多功能集成等方面达到国际领先水平，打破国外高端检测试剂的技术垄断。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 未来展望 -->
+        <section id="outlook" class="section">
+            <h2 class="section-title">未来展望</h2>
+            <div class="future-outlook">
+                <div class="outlook-content">
+                    <p>依托我国稀土资源优势与Ln-MOF材料的可编程特性，未来将持续拓展技术边界：在检测领域，进一步实现多标志物联合检测与智能化分析；在应用场景上，延伸至环境监测、食品安检等跨界领域；在产业转化上，推动低成本试剂盒、便携式检测设备的规模化生产，让稀土创新技术惠及更多民生领域。</p>
+                    <a href="#" class="btn"><i class="fas fa-file-alt"></i> 下载详细成果报告</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-col">
+                <h3>项目团队</h3>
+                <p>武汉大学肖玉秀教授、于龙副研究员团队</p>
+                <p>依托国家自然科学基金支持</p>
+            </div>
+            <div class="footer-col">
+                <h3>联系方式</h3>
+                <p>邮箱：yuxiuxiao2011@whu.edu.cn</p>
+                <p>地址：湖北省武汉市武昌区珞珈山武汉大学</p>
+            </div>
+            <div class="footer-col">
+                <h3>成果支持</h3>
+                <p>国家自然科学基金（82273895、82304440等）</p>
+                <p>武汉大学大型仪器共享平台</p>
+            </div>
+            <div class="copyright">
+                © 2025 稀土MOF创新成果推广平台 版权所有
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <div class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- 科技元素装饰 -->
+    <div class="tech-element element-rare-earth"></div>
+    <div class="tech-element element-mof"></div>
+    <div class="tech-element element-dna"></div>
+    <div class="tech-element element-sensor"></div>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            const backToTop = document.querySelector('.back-to-top');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+                backToTop.classList.add('visible');
+            } else {
+                navbar.classList.remove('scrolled');
+                backToTop.classList.remove('visible');
+            }
+        });
+        
+        // 移动端菜单切换
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : 
+                '<i class="fas fa-bars"></i>';
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动菜单
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+        
+        // 回到顶部
+        document.querySelector('.back-to-top').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 添加页面加载动画
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>
